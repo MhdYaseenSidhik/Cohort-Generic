@@ -1,9 +1,0 @@
-services:
-  dashboard:
-    build:
-      context: .
-      args:
-        VITE_BASE: ${VITE_BASE:-/Cohort-Generic/}
-    ports:
-      - "${PORT:-4173}:4173"
-    # Open http://localhost:4173/Cohort-Generic/
