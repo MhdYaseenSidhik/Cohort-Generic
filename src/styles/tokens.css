@@ -1,0 +1,61 @@
+/* Design tokens — direction: "Stripe-dense calm". Components read only these variables. */
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --content-max: 1280px;
+  --motion: 180ms ease-out;
+
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #1b2430;
+  --text-muted: #5b6676;
+  --border: rgb(27 36 48 / 0.14);
+  --accent: #2457d6;
+  --accent-contrast: #ffffff;
+  --success: #1c7c4d;
+  --warning: #a86500;
+  --danger: #c2332f;
+  --info: #1f6f9f;
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.06);
+  --shadow-2: 0 4px 12px rgb(16 24 40 / 0.08);
+  --shadow-3: 0 12px 32px rgb(16 24 40 / 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1020;
+    --surface: #131a2e;
+    --text: #e6eaf2;
+    --text-muted: #9aa5b8;
+    --border: rgb(230 234 242 / 0.14);
+    --accent: #6c93ff;
+    --accent-contrast: #0b1020;
+    --success: #4cc38a;
+    --warning: #e0a03a;
+    --danger: #f06b66;
+    --info: #5fb2e0;
+    --shadow-1: none;
+    --shadow-2: none;
+    --shadow-3: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0ms linear; }
+}
