@@ -1,0 +1,257 @@
+{
+ "generatedAt": "2026-12-08T09:17:07Z",
+ "dataThrough": "2025-12-31",
+ "plants": [
+  "HZL_DEMO_01",
+  "HZL_DEMO_02"
+ ],
+ "materialTypes": [
+  "ZSPR",
+  "ZSPN"
+ ],
+ "disclaimer": "Source KPI scenario_label is SIMULATED_BASELINE: the data is simulated demo data. Material group is not used anywhere.",
+ "reconciled": true,
+ "files": [
+  {
+   "file": "stock_current.json",
+   "rows": 100,
+   "purpose": "Stock today by plant, material type, storage location and material",
+   "grain": "plant x material x storage location (one snapshot)",
+   "bytes": 51907,
+   "source": "Neon via Context Flow sync",
+   "sync_name": "stock-current-20261208-0837",
+   "sync_id": "fb49d2ab-048b-411c-a4ed-fcc32a135745",
+   "asset_id": "6b17c195ea482f3b9ef01e5f",
+   "extracted_at": "2026-12-08T08:36:37.283Z",
+   "query_file": "queries/stock_current.sql",
+   "query": "SELECT ic.plant_id, dm.material_type, ic.storage_location_id, sl.storage_location_code, ic.material_id, dm.material_description AS description, g.base_uom AS uom, dm.criticality, ic.abc_class, ic.xyz_class, ic.available_qty, dm.unit_cost_inr, ic.inventory_value_inr AS value_inr, ic.inventory_status, to_char(ic.as_of_date,'YYYY-MM-DD') AS as_of_date FROM public.inventory_classification ic JOIN public.dim_material dm ON dm.material_id = ic.material_id JOIN public.ref_material_group g ON g.material_group = dm.material_group JOIN public.dim_storage_location sl ON sl.storage_location_id = ic.storage_location_id WHERE ic.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') AND dm.material_type IN ('ZSPR','ZSPN') ORDER BY ic.plant_id, dm.material_type, ic.storage_location_id, ic.material_id"
+  },
+  {
+   "file": "slow_non_moving_obsolete.json",
+   "rows": 100,
+   "purpose": "Movement class, value and days since last movement per material and storage location",
+   "grain": "plant x material x storage location",
+   "bytes": 76478,
+   "source": "Neon via Context Flow sync",
+   "sync_name": "inv-slow-nonmoving-20261208-1420",
+   "sync_id": "c86bacdf-2683-4e72-8a0b-06fa348444f4",
+   "asset_id": "6b17c342ea482f3b9ef01e60",
+   "extracted_at": "2026-12-08T08:43:46.401Z",
+   "query_file": "queries/slow_non_moving_obsolete.sql",
+   "query": "WITH mv AS (SELECT plant_id, material_id, posting_date, movement_type FROM public.fact_material_movement_part_001 UNION ALL SELECT plant_id, material_id, posting_date, movement_type FROM public.fact_material_movement_part_002 UNION ALL SELECT plant_id, material_id, posting_date, movement_type FROM public.fact_material_movement_part_003), lm AS (SELECT plant_id, material_id, max(posting_date) AS last_any_movement, max(posting_date) FILTER (WHERE movement_type = 261) AS last_issue, max(posting_date) FILTER (WHERE movement_type = 101) AS last_receipt FROM mv WHERE plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') GROUP BY 1, 2) SELECT ic.plant_id, dm.material_type, ic.storage_location_id, sl.storage_location_code, ic.material_id, dm.material_description AS description, g.base_uom AS uom, ic.movement_class, ic.available_qty, ic.inventory_value_inr AS value_inr, ic.max_stock_qty, ic.days_on_hand, ic.trailing_12m_demand_qty, to_char(ic.as_of_date,'YYYY-MM-DD') AS as_of_date, to_char(lm.last_any_movement,'YYYY-MM-DD') AS last_any_movement, to_char(lm.last_issue,'YYYY-MM-DD') AS last_issue, to_char(lm.last_receipt,'YYYY-MM-DD') AS last_receipt, (ic.as_of_date - lm.last_any_movement) AS days_since_last_movement, (ic.as_of_date - lm.last_issue) AS days_since_last_issue, (ic.as_of_date - lm.last_receipt) AS days_since_last_receipt FROM public.inventory_classification ic JOIN public.dim_material dm ON dm.material_id = ic.material_id JOIN public.ref_material_group g ON g.material_group = dm.material_group JOIN public.dim_storage_location sl ON sl.storage_location_id = ic.storage_location_id LEFT JOIN lm ON lm.plant_id = ic.plant_id AND lm.material_id = ic.material_id WHERE ic.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') AND dm.material_type IN ('ZSPR','ZSPN') ORDER BY ic.plant_id, dm.material_type, ic.material_id"
+  },
+  {
+   "file": "kpi_monthly.json",
+   "rows": 96,
+   "purpose": "Monthly inventory KPIs per plant with better/worse trend flags",
+   "grain": "plant x month",
+   "bytes": 91512,
+   "source": "Neon via Context Flow sync",
+   "sync_name": "inv-kpi-monthly-20261208-1425",
+   "sync_id": "73dfc971-eabc-4e13-b5ee-ed18e80c9a59",
+   "asset_id": "6b17c3c9ea482f3b9ef01e61",
+   "extracted_at": "2026-12-08T08:46:01.269Z",
+   "query_file": "queries/kpi_monthly.sql",
+   "query": "SELECT k.posting_month AS month, k.plant_id, k.scenario_label AS scenario, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='GROSS_INVENTORY_QTY') AS gross_inventory_qty, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='GROSS_INVENTORY_VALUE_INR') AS gross_inventory_value_inr, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='CONSUMPTION_QTY') AS consumption_qty, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='CONSUMPTION_VALUE_INR') AS consumption_value_inr, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='INVENTORY_TURNOVER') AS inventory_turnover, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='DAYS_ON_HAND') AS days_of_cover, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='STOCKOUT_LINES') AS stockout_lines, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='STOCK_LINES') AS stock_lines, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='CRITICAL_SPARE_AVAILABILITY_PCT') AS critical_spare_availability_pct, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='SLOW_MOVING_VALUE_INR') AS slow_moving_value_inr, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='NON_MOVING_VALUE_INR') AS non_moving_value_inr, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='OBSOLETE_VALUE_INR') AS obsolete_value_inr, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='RECEIPT_VALUE_INR') AS receipt_value_inr, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='ON_ORDER_VALUE_INR') AS on_order_value_inr, MAX(k.kpi_value) FILTER (WHERE k.kpi_code='SHUTDOWN_CONSUMPTION_VALUE_INR') AS shutdown_consumption_value_inr FROM public.inventory_kpi_monthly k WHERE k.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') GROUP BY 1,2,3 ORDER BY 2,1"
+  },
+  {
+   "file": "reorder_list.json",
+   "rows": 84,
+   "purpose": "Materials below reorder level or projected to run out before lead time",
+   "grain": "plant x material",
+   "bytes": 109780,
+   "source": "Neon via Context Flow sync",
+   "sync_name": "inv-reorder-20261208-1430",
+   "sync_id": "ae96322f-fb72-4de9-9ea6-1c83bf973ff9",
+   "asset_id": "6b17c40aea482f3b9ef01e63",
+   "extracted_at": "2026-12-08T08:47:06.391Z",
+   "query_file": "queries/reorder_list.sql",
+   "query": "SELECT ic.plant_id, dm.material_type, ic.material_id, dm.material_description AS description, g.base_uom AS uom, dm.criticality, ic.available_qty, ic.safety_stock_qty, ic.reorder_point_qty, ic.max_stock_qty, ic.days_on_hand, dm.planned_delivery_days AS lead_time_days, dm.unit_cost_inr, dm.min_order_qty, dm.order_multiple, ic.trailing_12m_demand_qty, COALESCE(r.open_pr_qty,0) AS open_pr_qty, COALESCE(r.open_po_qty,0) AS open_po_qty, (ic.available_qty < ic.reorder_point_qty) AS below_reorder_level, (ic.days_on_hand < dm.planned_delivery_days) AS runout_before_lead_time, r.recommendation_id, r.priority AS source_priority, to_char(r.recommended_pr_date,'YYYY-MM-DD') AS recommended_pr_date, r.recommended_qty, r.estimated_value_inr, r.recommendation_reason AS source_reason, r.shutdown_id, to_char(ic.as_of_date,'YYYY-MM-DD') AS as_of_date FROM public.inventory_classification ic JOIN public.dim_material dm ON dm.material_id = ic.material_id JOIN public.ref_material_group g ON g.material_group = dm.material_group LEFT JOIN public.reorder_recommendation r ON r.material_id = ic.material_id AND r.plant_id = ic.plant_id WHERE ic.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') AND dm.material_type IN ('ZSPR','ZSPN') AND (r.recommendation_id IS NOT NULL OR ic.available_qty < ic.reorder_point_qty OR ic.days_on_hand < dm.planned_delivery_days) ORDER BY ic.plant_id, ic.material_id"
+  },
+  {
+   "file": "consumption_daily.json",
+   "rows": 146100,
+   "purpose": "Daily net consumption per plant and material, dense calendar (zero days included)",
+   "grain": "plant x material x day (stored as one array per series)",
+   "bytes": 586706,
+   "source": "Neon via Context Flow sync",
+   "sync_name": "inv-consumption-daily-20261208-1425",
+   "sync_id": "b3c73f65-d4e0-4a7d-887c-874d80f04299",
+   "asset_id": "6b17c4eaea482f3b9ef01e65",
+   "extracted_at": "2026-12-08T08:50:50.157Z",
+   "query_file": "queries/consumption_daily.sql",
+   "query": "WITH mv AS (SELECT plant_id, material_id, posting_date, movement_type, quantity FROM public.fact_material_movement_part_001 WHERE movement_type IN (261, 262) UNION ALL SELECT plant_id, material_id, posting_date, movement_type, quantity FROM public.fact_material_movement_part_002 WHERE movement_type IN (261, 262) UNION ALL SELECT plant_id, material_id, posting_date, movement_type, quantity FROM public.fact_material_movement_part_003 WHERE movement_type IN (261, 262)), series AS (SELECT DISTINCT mv.plant_id, mv.material_id, dm.material_type FROM mv JOIN public.dim_material dm ON dm.material_id = mv.material_id WHERE mv.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') AND dm.material_type IN ('ZSPR','ZSPN')), shut AS (SELECT DISTINCT se.plant_id, generate_series(se.planned_start_date, se.planned_end_date, INTERVAL '1 day')::date AS d FROM public.dim_shutdown_event se WHERE se.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02')), days AS (SELECT generate_series(DATE '2022-01-01', DATE '2025-12-31', INTERVAL '1 day')::date AS d), daily AS (SELECT plant_id, material_id, posting_date, SUM(CASE WHEN movement_type = 261 THEN quantity ELSE -quantity END) AS q FROM mv GROUP BY 1, 2, 3) SELECT s.plant_id, s.material_id, s.material_type, to_char(days.d, 'YYYY-MM-DD') AS ds, COALESCE(daily.q, 0) AS net_consumption, CASE WHEN shut.d IS NULL THEN 0 ELSE 1 END AS shutdown_day FROM series s CROSS JOIN days LEFT JOIN daily ON daily.plant_id = s.plant_id AND daily.material_id = s.material_id AND daily.posting_date = days.d LEFT JOIN shut ON shut.plant_id = s.plant_id AND shut.d = days.d ORDER BY s.plant_id, s.material_id, days.d"
+  },
+  {
+   "file": "consumption_monthly.json",
+   "rows": 4800,
+   "purpose": "Monthly consumption per plant and material (derived from consumption_daily)",
+   "grain": "plant x material x month",
+   "bytes": 267347,
+   "source": "derived from consumption_daily.json",
+   "extracted_at": "2026-12-08T08:50:50.157Z"
+  },
+  {
+   "file": "seasonality.json",
+   "rows": 48,
+   "purpose": "Seasonal index by calendar month per plant and material type",
+   "grain": "plant x type x calendar month",
+   "bytes": 6991,
+   "source": "derived from consumption_daily.json",
+   "extracted_at": "2026-12-08T08:50:50.157Z"
+  },
+  {
+   "file": "shutdowns.json",
+   "rows": 1456,
+   "purpose": "Planned shutdown and maintenance windows with consumption during vs outside them",
+   "grain": "event (shutdown or maintenance order)",
+   "bytes": 183720,
+   "source": "Neon via Context Flow sync",
+   "sync_name": "inv-shutdown-maint-20261208-1435",
+   "sync_id": "5290e1d0-e6cb-40f8-8b4d-fbf3740ee2a5",
+   "asset_id": "6b17c437ea482f3b9ef01e64",
+   "extracted_at": "2026-12-08T08:47:50.697Z",
+   "query_file": "queries/shutdowns.sql",
+   "query": "SELECT 'SHUTDOWN' AS kind, se.shutdown_id AS event_id, se.plant_id, to_char(se.planned_start_date,'YYYY-MM-DD') AS start_date, to_char(se.planned_end_date,'YYYY-MM-DD') AS end_date, (se.planned_end_date - se.planned_start_date + 1) AS days, se.status, 'SHUTDOWN' AS maintenance_type, NULL AS requirement_date, 0 AS material_lines, 0 AS required_qty FROM public.dim_shutdown_event se WHERE se.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') UNION ALL SELECT 'MAINTENANCE', mo.maintenance_order_id, eq.plant_id, to_char(mo.planned_start_date,'YYYY-MM-DD'), to_char(mo.planned_end_date,'YYYY-MM-DD'), (mo.planned_end_date - mo.planned_start_date + 1), CASE WHEN mo.planned_end_date < DATE '2026-01-01' THEN 'COMPLETED' ELSE 'PLANNED' END, mo.maintenance_type, to_char(mo.requirement_date,'YYYY-MM-DD'), COALESCE(l.n,0), COALESCE(l.q,0) FROM public.dim_maintenance_order mo JOIN public.dim_equipment eq ON eq.equipment_id = mo.equipment_id LEFT JOIN (SELECT fr.maintenance_order_id, COUNT(*) AS n, SUM(fr.required_qty) AS q FROM public.fact_maintenance_requirement fr JOIN public.dim_material dm ON dm.material_id = fr.material_id WHERE dm.material_type IN ('ZSPR','ZSPN') GROUP BY 1) l ON l.maintenance_order_id = mo.maintenance_order_id WHERE eq.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') ORDER BY 3, 4, 1"
+  },
+  {
+   "file": "spend_plan_vs_actual.json",
+   "rows": 162,
+   "purpose": "Planned vs actual spend by month, material type and plant (shutdown-driven split out)",
+   "grain": "plant x type x month x shutdown_driven",
+   "bytes": 79427,
+   "source": "Neon via Context Flow sync",
+   "sync_name": "inv-spend-20261208-1426",
+   "sync_id": "779f516e-04f0-4d58-b661-a8ac6fef350f",
+   "asset_id": "6b17c3d8ea482f3b9ef01e62",
+   "extracted_at": "2026-12-08T08:46:16.219Z",
+   "query_file": "queries/spend_plan_vs_actual.sql",
+   "query": "SELECT b.calendar_month AS month, b.plant_id, b.material_type, b.shutdown_driven, SUM(b.plan_value_inr) AS plan_value_inr, SUM(b.actual_po_value_inr) AS actual_po_value_inr, SUM(b.actual_gr_value_inr) AS actual_gr_value_inr, SUM(b.variance_inr) AS variance_inr, COUNT(*) AS source_rows FROM public.business_plan_vs_actual b WHERE b.plant_id IN ('HZL_DEMO_01','HZL_DEMO_02') AND b.material_type IN ('ZSPR','ZSPN') GROUP BY 1,2,3,4 ORDER BY 2,3,1,4"
+  },
+  {
+   "file": "data_gaps.json",
+   "rows": 10,
+   "purpose": "Questions Neon cannot fully answer and why",
+   "grain": "gap",
+   "bytes": 4478,
+   "source": "built by scripts/build_data.py from the files above and the reconciliation queries",
+   "extracted_at": null
+  },
+  {
+   "file": "reconciliation.json",
+   "rows": 22,
+   "purpose": "Reconciliation of published totals against Neon",
+   "grain": "check",
+   "bytes": 3242,
+   "source": "built by scripts/build_data.py from the files above and the reconciliation queries",
+   "extracted_at": null
+  },
+  {
+   "file": "forecast_daily_HZL_DEMO_01.json",
+   "rows": 18250,
+   "purpose": "Daily point forecast with 80% range, Plant 1, next 365 days",
+   "grain": "series (material) x day, plant HZL_DEMO_01",
+   "bytes": 331684,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "forecast_daily_HZL_DEMO_02.json",
+   "rows": 18250,
+   "purpose": "Daily point forecast with 80% range, Plant 2, next 365 days",
+   "grain": "series (material) x day, plant HZL_DEMO_02",
+   "bytes": 332751,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "forecast_totals.json",
+   "rows": 321,
+   "purpose": "3/6/12-month forecast totals with range by plant, material type, material and overall",
+   "grain": "level x horizon",
+   "bytes": 85640,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_daily_HZL_DEMO_01.json",
+   "rows": 18250,
+   "purpose": "BACKTEST day by day (actual vs predicted, 2025), Plant 1",
+   "grain": "series x day",
+   "bytes": 439169,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_daily_HZL_DEMO_02.json",
+   "rows": 18250,
+   "purpose": "BACKTEST day by day (actual vs predicted, 2025), Plant 2",
+   "grain": "series x day",
+   "bytes": 440569,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_totals.json",
+   "rows": 321,
+   "purpose": "BACKTEST of 3/6/12-month totals (first months of 2025)",
+   "grain": "level x horizon",
+   "bytes": 77816,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_shutdown.json",
+   "rows": 12,
+   "purpose": "BACKTEST shutdown days vs normal days by plant and material type",
+   "grain": "plant x type x day type",
+   "bytes": 2973,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_by_material.json",
+   "rows": 100,
+   "purpose": "BACKTEST per material: well and poorly forecast",
+   "grain": "plant x material",
+   "bytes": 24531,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "forecast_meta.json",
+   "rows": 1,
+   "purpose": "Experiment id, model, training window, covariates",
+   "grain": "single document",
+   "bytes": 3843,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  }
+ ],
+ "forecast": {
+  "experiment_id": "6b17c910f31ac42cc5affdf3",
+  "model": "WeightedEnsemble",
+  "preset": "fast",
+  "forecast_start": "2026-01-01",
+  "forecast_end": "2026-12-31",
+  "history_end": "2025-12-31"
+ }
+}

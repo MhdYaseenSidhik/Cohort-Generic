@@ -1,0 +1,159 @@
+{
+ "note": "Published figures re-added from the downloaded syncs and compared with aggregates Context Flow query_preview returned from Neon on 2026-12-08.",
+ "checks": [
+  {
+   "check": "stock available_qty",
+   "key": "HZL_DEMO_01",
+   "published": 805620.0,
+   "neon": 805620.0,
+   "match": true
+  },
+  {
+   "check": "stock value_inr",
+   "key": "HZL_DEMO_01",
+   "published": 4767976378.26,
+   "neon": 4767976378.26,
+   "match": true
+  },
+  {
+   "check": "stock lines",
+   "key": "HZL_DEMO_01",
+   "published": 50,
+   "neon": 50,
+   "match": true
+  },
+  {
+   "check": "spend plan_value_inr",
+   "key": "HZL_DEMO_01",
+   "published": 77031425398.67,
+   "neon": 77031425398.67,
+   "match": true
+  },
+  {
+   "check": "spend actual_po_value_inr",
+   "key": "HZL_DEMO_01",
+   "published": 76628592013.08,
+   "neon": 76628592013.08,
+   "match": true
+  },
+  {
+   "check": "spend source rows",
+   "key": "HZL_DEMO_01",
+   "published": 687,
+   "neon": 687,
+   "match": true
+  },
+  {
+   "check": "stock available_qty",
+   "key": "HZL_DEMO_02",
+   "published": 850906.0,
+   "neon": 850906.0,
+   "match": true
+  },
+  {
+   "check": "stock value_inr",
+   "key": "HZL_DEMO_02",
+   "published": 5365848514.0,
+   "neon": 5365848514.0,
+   "match": true
+  },
+  {
+   "check": "stock lines",
+   "key": "HZL_DEMO_02",
+   "published": 50,
+   "neon": 50,
+   "match": true
+  },
+  {
+   "check": "kpi Dec-2025 gross inventory value vs stock",
+   "key": "HZL_DEMO_02",
+   "published": 5365848514.0,
+   "neon": 5365848514.0,
+   "match": true
+  },
+  {
+   "check": "spend plan_value_inr",
+   "key": "HZL_DEMO_02",
+   "published": 77765647399.81,
+   "neon": 77765647399.81,
+   "match": true
+  },
+  {
+   "check": "spend actual_po_value_inr",
+   "key": "HZL_DEMO_02",
+   "published": 77058788923.11,
+   "neon": 77058788923.11,
+   "match": true
+  },
+  {
+   "check": "spend source rows",
+   "key": "HZL_DEMO_02",
+   "published": 664,
+   "neon": 664,
+   "match": true
+  },
+  {
+   "check": "consumption net qty 2022-2025",
+   "key": "HZL_DEMO_01/ZSPN",
+   "published": 9916687.0,
+   "neon": 9916687.0,
+   "match": true
+  },
+  {
+   "check": "consumption materials",
+   "key": "HZL_DEMO_01/ZSPN",
+   "published": 21,
+   "neon": 21,
+   "match": true
+  },
+  {
+   "check": "consumption net qty 2022-2025",
+   "key": "HZL_DEMO_01/ZSPR",
+   "published": 13707648.0,
+   "neon": 13707648.0,
+   "match": true
+  },
+  {
+   "check": "consumption materials",
+   "key": "HZL_DEMO_01/ZSPR",
+   "published": 29,
+   "neon": 29,
+   "match": true
+  },
+  {
+   "check": "consumption net qty 2022-2025",
+   "key": "HZL_DEMO_02/ZSPN",
+   "published": 10028945.0,
+   "neon": 10028945.0,
+   "match": true
+  },
+  {
+   "check": "consumption materials",
+   "key": "HZL_DEMO_02/ZSPN",
+   "published": 21,
+   "neon": 21,
+   "match": true
+  },
+  {
+   "check": "consumption net qty 2022-2025",
+   "key": "HZL_DEMO_02/ZSPR",
+   "published": 13859310.0,
+   "neon": 13859310.0,
+   "match": true
+  },
+  {
+   "check": "consumption materials",
+   "key": "HZL_DEMO_02/ZSPR",
+   "published": 29,
+   "neon": 29,
+   "match": true
+  },
+  {
+   "check": "kpi Dec-2025 gross inventory value vs stock_current (info)",
+   "key": "HZL_DEMO_01",
+   "published": 4767976378.26,
+   "neon": 4767976378.26,
+   "match": true
+  }
+ ]
+}

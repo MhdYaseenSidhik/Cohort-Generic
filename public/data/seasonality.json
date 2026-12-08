@@ -1,0 +1,341 @@
+{
+ "basis": "mean of 2022-2025 monthly totals for each calendar month, divided by the mean month",
+ "rows": [
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "01",
+   "avg_month_qty": 220095.75,
+   "index": 1.0653
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "02",
+   "avg_month_qty": 201835.5,
+   "index": 0.9769
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "03",
+   "avg_month_qty": 136482.25,
+   "index": 0.6606
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "04",
+   "avg_month_qty": 208270.0,
+   "index": 1.0081
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "05",
+   "avg_month_qty": 220789.0,
+   "index": 1.0687
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "06",
+   "avg_month_qty": 218423.75,
+   "index": 1.0572
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "07",
+   "avg_month_qty": 229952.5,
+   "index": 1.113
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "08",
+   "avg_month_qty": 231464.75,
+   "index": 1.1204
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "09",
+   "avg_month_qty": 151994.25,
+   "index": 0.7357
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "10",
+   "avg_month_qty": 222801.0,
+   "index": 1.0784
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "11",
+   "avg_month_qty": 213936.5,
+   "index": 1.0355
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPN",
+   "calendar_month": "12",
+   "avg_month_qty": 223126.5,
+   "index": 1.08
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "01",
+   "avg_month_qty": 305076.5,
+   "index": 1.0683
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "02",
+   "avg_month_qty": 279835.25,
+   "index": 0.9799
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "03",
+   "avg_month_qty": 189744.0,
+   "index": 0.6644
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "04",
+   "avg_month_qty": 287881.5,
+   "index": 1.0081
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "05",
+   "avg_month_qty": 305446.5,
+   "index": 1.0696
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "06",
+   "avg_month_qty": 301252.75,
+   "index": 1.0549
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "07",
+   "avg_month_qty": 317058.5,
+   "index": 1.1102
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "08",
+   "avg_month_qty": 318764.0,
+   "index": 1.1162
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "09",
+   "avg_month_qty": 209379.0,
+   "index": 0.7332
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "10",
+   "avg_month_qty": 307911.75,
+   "index": 1.0782
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "11",
+   "avg_month_qty": 295707.5,
+   "index": 1.0355
+  },
+  {
+   "plant_id": "HZL_DEMO_01",
+   "material_type": "ZSPR",
+   "calendar_month": "12",
+   "avg_month_qty": 308854.75,
+   "index": 1.0815
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "01",
+   "avg_month_qty": 222148.0,
+   "index": 1.0632
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "02",
+   "avg_month_qty": 202934.5,
+   "index": 0.9713
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "03",
+   "avg_month_qty": 145610.75,
+   "index": 0.6969
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "04",
+   "avg_month_qty": 209101.25,
+   "index": 1.0008
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "05",
+   "avg_month_qty": 222900.25,
+   "index": 1.0668
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "06",
+   "avg_month_qty": 218308.0,
+   "index": 1.0449
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "07",
+   "avg_month_qty": 229024.75,
+   "index": 1.0961
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "08",
+   "avg_month_qty": 230411.0,
+   "index": 1.1028
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "09",
+   "avg_month_qty": 168615.0,
+   "index": 0.807
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "10",
+   "avg_month_qty": 218842.25,
+   "index": 1.0474
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "11",
+   "avg_month_qty": 215216.0,
+   "index": 1.0301
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPN",
+   "calendar_month": "12",
+   "avg_month_qty": 224124.5,
+   "index": 1.0727
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "01",
+   "avg_month_qty": 307371.0,
+   "index": 1.0645
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "02",
+   "avg_month_qty": 280959.5,
+   "index": 0.9731
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "03",
+   "avg_month_qty": 201802.75,
+   "index": 0.6989
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "04",
+   "avg_month_qty": 288979.5,
+   "index": 1.0008
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "05",
+   "avg_month_qty": 307866.0,
+   "index": 1.0663
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "06",
+   "avg_month_qty": 301705.0,
+   "index": 1.0449
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "07",
+   "avg_month_qty": 315999.75,
+   "index": 1.0944
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "08",
+   "avg_month_qty": 317719.0,
+   "index": 1.1004
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "09",
+   "avg_month_qty": 232529.5,
+   "index": 0.8053
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "10",
+   "avg_month_qty": 302385.5,
+   "index": 1.0473
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "11",
+   "avg_month_qty": 297532.75,
+   "index": 1.0305
+  },
+  {
+   "plant_id": "HZL_DEMO_02",
+   "material_type": "ZSPR",
+   "calendar_month": "12",
+   "avg_month_qty": 309977.25,
+   "index": 1.0736
+  }
+ ]
+}
