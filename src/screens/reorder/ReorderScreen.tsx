@@ -111,10 +111,11 @@ export function ReorderScreen({ selection }: { selection: Selection }) {
         <h2 className="section-title"><ClipboardList size={20} aria-hidden /> What to reorder</h2>
         <p className="section-sub">Materials below reorder level, or that will run out before a new delivery can arrive. Quantity first, rupees second.</p>
       </div>
-      <div className="grid grid--kpi5">
+      <p className="section-sub" id="urgency-hint">You can select more than one urgency card to see those urgencies together; select a selected card again to remove it.</p>
+      <div className="grid grid--kpi5" role="group" aria-describedby="urgency-hint" aria-label="Filter by urgency">
         <Kpi hero label="Materials to reorder" value={fmtQty(scoped.length)} unit="materials" sub={`${counts.CRITICAL} critical · ${counts.HIGH} high`} />
         {URGENCY_ORDER.map((u) => (
-          <Kpi key={u} label={`${LABEL[u]} urgency`} icon={<UrgencyBadge urgency={u} />} value={fmtQty(counts[u])} unit="materials" sub="Select to filter the list" pressed={urg.includes(u)} onClick={() => toggle(u)} />
+          <Kpi key={u} label={`${LABEL[u]} urgency`} icon={<UrgencyBadge urgency={u} />} value={fmtQty(counts[u])} unit="materials" sub={urg.includes(u) ? "Included in the list · select to remove" : urg.length ? "Select to add to the list" : "Select to filter the list"} pressed={urg.includes(u)} onClick={() => toggle(u)} />
         ))}
       </div>
       {data.data.urgency_rules ? (

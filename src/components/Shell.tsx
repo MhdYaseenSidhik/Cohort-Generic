@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Activity, ClipboardList, Filter, PackageSearch } from "lucide-react";
+import { Activity, BarChart3, ClipboardList, Filter, PackageSearch, TrendingUp, Target, Wallet } from "lucide-react";
 import { useDataset } from "../data/useDataset";
 import { fmtDate } from "../data/format";
 import { useSelection } from "../state/SelectionContext";
@@ -12,8 +12,12 @@ import { MaterialPicker } from "./MaterialPicker";
 const TABS: { id: ScreenId; label: string; Icon: typeof Activity }[] = [
   { id: "health", label: "Inventory health", Icon: Activity },
   { id: "reorder", label: "Reorder", Icon: ClipboardList },
+  { id: "consumption", label: "Consumption", Icon: BarChart3 },
+  { id: "forecast", label: "Forecast", Icon: TrendingUp },
+  { id: "accuracy", label: "Accuracy", Icon: Target },
+  { id: "spend", label: "Spend", Icon: Wallet },
 ];
-const TITLE: Record<ScreenId, string> = { health: "Inventory health", reorder: "Reorder" };
+const TITLE: Record<ScreenId, string> = { health: "Inventory health", reorder: "Reorder", consumption: "Consumption", forecast: "Forecast", accuracy: "Forecast accuracy (backtest)", spend: "Spend against plan" };
 
 export function Shell({ children }: { children: ReactNode }) {
   const { selection, update } = useSelection();
