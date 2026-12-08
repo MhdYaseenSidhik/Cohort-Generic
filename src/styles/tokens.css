@@ -1,13 +1,33 @@
-/* Design tokens — direction: "Stripe-dense calm". Components read only these variables. */
-:root {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
-  --text-xs: 12px;
-  --text-sm: 14px;
-  --text-md: 16px;
-  --text-lg: 20px;
-  --text-xl: 24px;
-  --text-2xl: 32px;
+/*
+ * Design tokens — direction: "Stripe-dense calm" (reference: Stripe Dashboard / Linear density,
+ * no brand file in the repo). Desk-top start-of-day reading for stores managers and planners.
+ * Components and charts read ONLY these variables; no literal colour, size or spacing elsewhere.
+ * Charts read them at runtime with getComputedStyle so ECharts follows the theme.
+ *
+ * Theme: follows the system; [data-theme="light"|"dark"] on <html> overrides it (theme toggle).
+ * Keep the two dark blocks below identical.
+ */
 
+:root {
+  color-scheme: light dark;
+
+  /* ---- Type ---- one family, six sizes, three weights */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --text-xs: 12px;   /* captions, axis labels, units, as-of date */
+  --text-sm: 14px;   /* body, table cells, controls */
+  --text-md: 16px;   /* card titles, emphasised body */
+  --text-lg: 20px;   /* section headings */
+  --text-xl: 24px;   /* page title, KPI value */
+  --text-2xl: 32px;  /* hero figure (one per screen at most) */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.2;   /* KPI values, headings */
+  --leading-body: 1.5;
+  --tracking-caps: 0.04em; /* uppercase table headers and eyebrow labels */
+
+  /* ---- Spacing ---- 4px base; gaps only from this scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -16,46 +36,210 @@
   --space-8: 32px;
   --space-12: 48px;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* ---- Layout ---- */
   --content-max: 1280px;
-  --motion: 180ms ease-out;
+  --page-pad: var(--space-6);
+  --grid-gap: var(--space-4);
+  --header-h: 56px;
+  --filterbar-h: 56px;
 
-  --bg: #f7f8fa;
-  --surface: #ffffff;
+  /* ---- Control heights ---- */
+  --control-sm: 32px;  /* table row actions, chips */
+  --control-md: 36px;  /* default: selects, inputs, buttons */
+  --control-lg: 40px;  /* primary action, touch targets */
+  --row-h: 36px;       /* data table row (dense) */
+  --row-h-comfy: 44px;
+
+  /* ---- Radii ---- two only (+ pill for badges and chips) */
+  --radius-sm: 6px;    /* controls, badges, table, tooltips */
+  --radius-md: 10px;   /* cards, panels, popovers */
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- one duration, one easing */
+  --duration: 180ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion: var(--duration) var(--easing);
+  --chart-animation-ms: 250; /* read by ECharts options; 0 under reduced motion */
+
+  /* ---- Surfaces & text (light) ---- */
+  --bg: #f6f7f9;            /* page */
+  --surface: #ffffff;       /* cards, panels, table */
+  --surface-2: #f0f2f5;     /* table header, zebra hover, skeleton base */
+  --surface-3: #e6e9ee;     /* pressed, skeleton shimmer */
   --text: #1b2430;
-  --text-muted: #5b6676;
+  --text-muted: #566173;    /* >= 4.5:1 on surface and bg */
+  --text-faint: #6b7686;    /* placeholders, disabled labels (not for content) */
   --border: rgb(27 36 48 / 0.14);
+  --border-strong: rgb(27 36 48 / 0.28);
+  --grid-line: rgb(27 36 48 / 0.08);   /* chart gridlines */
+  --overlay: rgb(16 24 40 / 0.4);
+
+  /* ---- Accent ---- one, used for primary action, focus, selection */
   --accent: #2457d6;
+  --accent-hover: #1c47b4;
   --accent-contrast: #ffffff;
-  --success: #1c7c4d;
-  --warning: #a86500;
-  --danger: #c2332f;
-  --info: #1f6f9f;
-  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.06);
-  --shadow-2: 0 4px 12px rgb(16 24 40 / 0.08);
-  --shadow-3: 0 12px 32px rgb(16 24 40 / 0.14);
+  --accent-soft: rgb(36 87 214 / 0.1);
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
+
+  /* ---- Semantic ---- foreground / tinted background pairs */
+  --success: #17693f;   --success-bg: #e5f4ec;
+  --warning: #8a5300;   --warning-bg: #fff2d6;
+  --danger: #b42318;    --danger-bg: #fdeae8;
+  --info: #1f6f9f;      --info-bg: #e3f1f9;
+
+  /* ---- Urgency (reorder list) ---- critical / warning / ok; always paired with an icon and the word */
+  --urgency-critical: var(--danger);   --urgency-critical-bg: var(--danger-bg);
+  --urgency-warning: var(--warning);   --urgency-warning-bg: var(--warning-bg);
+  --urgency-ok: var(--success);        --urgency-ok-bg: var(--success-bg);
+
+  /* ---- Stock movement class ---- distinct hues from urgency so the two never read as one scale */
+  --stock-slow: #9a4a00;       --stock-slow-bg: #fdeedd;       /* slow-moving: burnt orange */
+  --stock-nonmoving: #6a45b5;  --stock-nonmoving-bg: #efe9fb;  /* non-moving: violet */
+  --stock-obsolete: #475467;   --stock-obsolete-bg: #e8ebf0;   /* obsolete: slate */
+
+  /* ---- Plant identity ---- one series colour per plant, used wherever plants are compared */
+  --plant-1: #2457d6;
+  --plant-2: #0f8a8a;
+
+  /* ---- Chart categorical palette ---- 8 slots (material types, storage locations, series) */
+  --chart-1: #2457d6;
+  --chart-2: #0f8a8a;
+  --chart-3: #c26a00;
+  --chart-4: #8a4fd0;
+  --chart-5: #c2336f;
+  --chart-6: #5d8a1f;
+  --chart-7: #3f8fd2;
+  --chart-8: #7b6f5a;
+  --chart-actual: var(--text);          /* actual / observed line */
+  --chart-plan: var(--chart-7);         /* planned spend */
+
+  /* ---- Forecast, backtest, shutdown ---- */
+  --forecast-line: var(--accent);                 /* solid line, forecast horizon */
+  --forecast-band: rgb(36 87 214 / 0.16);         /* range band fill (lower..upper, never summed) */
+  --forecast-band-edge: rgb(36 87 214 / 0.4);
+  --backtest-line: #6a45b5;                       /* dashed; always captioned "Backtest" */
+  --backtest-band: rgb(106 69 181 / 0.14);
+  --shutdown-fill: rgb(194 106 0 / 0.14);         /* shaded span on the date axis */
+  --shutdown-line: #c26a00;                       /* dashed edge + flag label */
+  --today-line: var(--text-muted);                /* "as of" divider between history and forecast */
+
+  /* ---- Elevation ---- three levels; dark mode uses surface lightness instead of shadow */
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.06);                           /* cards */
+  --shadow-2: 0 4px 12px rgb(16 24 40 / 0.1);                           /* popovers, dropdowns, tooltips */
+  --shadow-3: 0 12px 32px rgb(16 24 40 / 0.16);                         /* dialogs, drawers */
 }
 
+/* ---- Dark (system) ---- designed values: lighter surfaces for depth, desaturated lifted hues */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0b1020;
     --surface: #131a2e;
+    --surface-2: #1a2238;
+    --surface-3: #232d47;
     --text: #e6eaf2;
     --text-muted: #9aa5b8;
+    --text-faint: #7f8aa0;
     --border: rgb(230 234 242 / 0.14);
+    --border-strong: rgb(230 234 242 / 0.3);
+    --grid-line: rgb(230 234 242 / 0.08);
+    --overlay: rgb(0 0 0 / 0.6);
+
     --accent: #6c93ff;
+    --accent-hover: #8aa9ff;
     --accent-contrast: #0b1020;
-    --success: #4cc38a;
-    --warning: #e0a03a;
-    --danger: #f06b66;
-    --info: #5fb2e0;
+    --accent-soft: rgb(108 147 255 / 0.16);
+
+    --success: #4cc38a;   --success-bg: rgb(76 195 138 / 0.14);
+    --warning: #e0a03a;   --warning-bg: rgb(224 160 58 / 0.14);
+    --danger: #f06b66;    --danger-bg: rgb(240 107 102 / 0.14);
+    --info: #5fb2e0;      --info-bg: rgb(95 178 224 / 0.14);
+
+    --stock-slow: #f0a05a;       --stock-slow-bg: rgb(240 160 90 / 0.15);
+    --stock-nonmoving: #b49af0;  --stock-nonmoving-bg: rgb(180 154 240 / 0.16);
+    --stock-obsolete: #a9b3c4;   --stock-obsolete-bg: rgb(169 179 196 / 0.14);
+
+    --plant-1: #6c93ff;
+    --plant-2: #3cc6c6;
+
+    --chart-1: #6c93ff;
+    --chart-2: #3cc6c6;
+    --chart-3: #f0a05a;
+    --chart-4: #b48af0;
+    --chart-5: #f07aa8;
+    --chart-6: #9bd04f;
+    --chart-7: #7cbcf0;
+    --chart-8: #c2b79c;
+
+    --forecast-band: rgb(108 147 255 / 0.22);
+    --forecast-band-edge: rgb(108 147 255 / 0.5);
+    --backtest-line: #b49af0;
+    --backtest-band: rgb(180 154 240 / 0.2);
+    --shutdown-fill: rgb(240 160 90 / 0.18);
+    --shutdown-line: #f0a05a;
+
     --shadow-1: none;
-    --shadow-2: none;
-    --shadow-3: none;
+    --shadow-2: 0 0 0 1px var(--border);
+    --shadow-3: 0 0 0 1px var(--border-strong);
   }
 }
 
+/* ---- Dark (explicit toggle) ---- identical to the block above */
+:root[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #131a2e;
+  --surface-2: #1a2238;
+  --surface-3: #232d47;
+  --text: #e6eaf2;
+  --text-muted: #9aa5b8;
+  --text-faint: #7f8aa0;
+  --border: rgb(230 234 242 / 0.14);
+  --border-strong: rgb(230 234 242 / 0.3);
+  --grid-line: rgb(230 234 242 / 0.08);
+  --overlay: rgb(0 0 0 / 0.6);
+
+  --accent: #6c93ff;
+  --accent-hover: #8aa9ff;
+  --accent-contrast: #0b1020;
+  --accent-soft: rgb(108 147 255 / 0.16);
+
+  --success: #4cc38a;   --success-bg: rgb(76 195 138 / 0.14);
+  --warning: #e0a03a;   --warning-bg: rgb(224 160 58 / 0.14);
+  --danger: #f06b66;    --danger-bg: rgb(240 107 102 / 0.14);
+  --info: #5fb2e0;      --info-bg: rgb(95 178 224 / 0.14);
+
+  --stock-slow: #f0a05a;       --stock-slow-bg: rgb(240 160 90 / 0.15);
+  --stock-nonmoving: #b49af0;  --stock-nonmoving-bg: rgb(180 154 240 / 0.16);
+  --stock-obsolete: #a9b3c4;   --stock-obsolete-bg: rgb(169 179 196 / 0.14);
+
+  --plant-1: #6c93ff;
+  --plant-2: #3cc6c6;
+
+  --chart-1: #6c93ff;
+  --chart-2: #3cc6c6;
+  --chart-3: #f0a05a;
+  --chart-4: #b48af0;
+  --chart-5: #f07aa8;
+  --chart-6: #9bd04f;
+  --chart-7: #7cbcf0;
+  --chart-8: #c2b79c;
+
+  --forecast-band: rgb(108 147 255 / 0.22);
+  --forecast-band-edge: rgb(108 147 255 / 0.5);
+  --backtest-line: #b49af0;
+  --backtest-band: rgb(180 154 240 / 0.2);
+  --shutdown-fill: rgb(240 160 90 / 0.18);
+  --shutdown-line: #f0a05a;
+
+  --shadow-1: none;
+  --shadow-2: 0 0 0 1px var(--border);
+  --shadow-3: 0 0 0 1px var(--border-strong);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion: 0ms linear; }
+  :root {
+    --duration: 0ms;
+    --motion: 0ms linear;
+    --chart-animation-ms: 0;
+  }
 }
