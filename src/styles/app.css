@@ -35,7 +35,7 @@ body { min-height: 100vh; }
 .seg { display: inline-flex; padding: var(--space-1); gap: var(--space-1); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-pill); }
 .seg__item { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-sm); padding: 0 var(--space-3); border: 1px solid transparent; border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); font: inherit; font-weight: var(--weight-medium); cursor: pointer; transition: background var(--motion), color var(--motion); white-space: nowrap; }
 .seg__item:hover { color: var(--text); background: var(--surface-3); }
-.seg__item[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.seg__item[aria-checked="true"] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
 .dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); background: var(--text-faint); flex: none; }
 .dot--p1 { background: var(--plant-1); } .dot--p2 { background: var(--plant-2); }
 .dot--zspr { background: var(--chart-1); } .dot--zspn { background: var(--chart-3); }
@@ -52,7 +52,7 @@ body { min-height: 100vh; }
 .muted { color: var(--text-muted); }
 .faint { color: var(--text-faint); }
 
-.chip { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-sm); padding: 0 var(--space-3); border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); border-radius: var(--radius-pill); font: inherit; font-weight: var(--weight-medium); cursor: pointer; }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-sm); padding: 0 var(--space-3); border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text); border-radius: var(--radius-pill); font: inherit; font-weight: var(--weight-medium); cursor: pointer; }
 .chip:hover { background: var(--surface-2); }
 
 .tabs { background: var(--surface); border-bottom: 1px solid var(--border); }
