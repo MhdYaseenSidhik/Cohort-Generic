@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import * as echarts from "echarts/core";
-import { BarChart, LineChart } from "echarts/charts";
-import { GridComponent, LegendComponent, TooltipComponent, MarkLineComponent } from "echarts/components";
+import { BarChart, LineChart, ScatterChart } from "echarts/charts";
+import { DataZoomComponent, GridComponent, LegendComponent, MarkAreaComponent, MarkLineComponent, TooltipComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { token, useThemeVersion } from "./theme";
 
-echarts.use([BarChart, LineChart, GridComponent, LegendComponent, TooltipComponent, MarkLineComponent, CanvasRenderer]);
+echarts.use([BarChart, LineChart, ScatterChart, GridComponent, LegendComponent, TooltipComponent, MarkLineComponent, MarkAreaComponent, DataZoomComponent, CanvasRenderer]);
 
 export interface ChartTheme {
   text: string;
@@ -14,6 +14,17 @@ export interface ChartTheme {
   surface: string;
   border: string;
   palette: string[];
+  accent: string;
+  forecastLine: string;
+  forecastBand: string;
+  backtestLine: string;
+  backtestBand: string;
+  shutdownFill: string;
+  shutdownLine: string;
+  actual: string;
+  plan: string;
+  danger: string;
+  success: string;
   font: string;
   animMs: number;
 }
@@ -26,6 +37,17 @@ export function readChartTheme(): ChartTheme {
     surface: token("--surface"),
     border: token("--border-strong"),
     palette: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => token(`--chart-${i}`)),
+    accent: token("--accent"),
+    forecastLine: token("--forecast-line"),
+    forecastBand: token("--forecast-band"),
+    backtestLine: token("--backtest-line"),
+    backtestBand: token("--backtest-band"),
+    shutdownFill: token("--shutdown-fill"),
+    shutdownLine: token("--shutdown-line"),
+    actual: token("--chart-actual"),
+    plan: token("--chart-plan"),
+    danger: token("--danger"),
+    success: token("--success"),
     font: token("--font-sans"),
     animMs: Number(token("--chart-animation-ms")) || 0,
   };
