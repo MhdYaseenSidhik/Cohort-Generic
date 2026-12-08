@@ -1,0 +1,75 @@
+{
+ "generated_for": "Plants HZL_DEMO_01, HZL_DEMO_02; material types ZSPR, ZSPN",
+ "gaps": [
+  {
+   "id": "G1",
+   "question": "Q1 slow-moving, non-moving and obsolete materials; value tied up; time since last movement",
+   "status": "no such stock in Neon",
+   "detail": "inventory_classification.movement_class is ACTIVE for all 100 ZSPR/ZSPN lines; every line has an issue on the as-of date (2025-12-31), so days since last movement and last issue are 0 for all. inventory_kpi_monthly slow/non/obsolete value is 0 for every month 2022-12 to 2025-12 and null before. The dashboard shows these buckets as empty rather than inventing a threshold. days_since_last_receipt is real (0-81 days) and is published.",
+   "file": "slow_non_moving_obsolete.json"
+  },
+  {
+   "id": "G2",
+   "question": "Q1 monthly KPIs before 2022-12",
+   "status": "null in source",
+   "detail": "inventory_turnover, days_of_cover, stockout_lines, critical_spare_availability_pct and the slow/non/obsolete values are null for 2022-01 to 2022-11 in both plants (first 11 months of 48). They are published as null with no trend flag.",
+   "file": "kpi_monthly.json"
+  },
+  {
+   "id": "G3",
+   "question": "Q1 KPIs by material type, storage location or single material",
+   "status": "plant level only",
+   "detail": "inventory_kpi_monthly is stored per plant (all ZSPR+ZSPN lines of the plant). Turnover, days of cover and stock-outs by type or material cannot be read from it. Stock quantity/value by type, location and material is available for today only (stock_current.json) and consumption by type/material monthly (consumption_monthly.json).",
+   "file": "kpi_monthly.json"
+  },
+  {
+   "id": "G4",
+   "question": "Q1 stock value history by type/location",
+   "status": "snapshot only",
+   "detail": "inventory_classification holds one snapshot (as_of_date 2025-12-31). Monthly stock value exists only at plant level in the KPI table.",
+   "file": "stock_current.json"
+  },
+  {
+   "id": "G5",
+   "question": "Q2 reorder: urgency, stock-out date",
+   "status": "derived",
+   "detail": "Neon's reorder_recommendation has 39 rows with priority HIGH/MEDIUM/LOW, all dated 2025-12-31, quantities taken from it. Another 45 materials are below reorder point or run out before lead time but have no Neon recommendation: for these the quantity is calculated (order up to max stock net of open PR/PO, rounded to MOQ and multiple) and labelled as such. Urgency (CRITICAL/HIGH/MEDIUM/LOW) is our rule on lead time and criticality, written in the file. Days of cover ignores open POs.",
+   "file": "reorder_list.json"
+  },
+  {
+   "id": "G6",
+   "question": "Q3 shutdown effect on consumption for planned (future) shutdowns",
+   "status": "no history yet",
+   "detail": "Consumption history ends 2025-12-31. The four 2026 shutdowns (SD0049-SD0052) are PLANNED and have no actuals. For the 16 completed shutdowns consumption falls to about 10% of normal days in both plants and both types.",
+   "file": "shutdowns.json"
+  },
+  {
+   "id": "G7",
+   "question": "Q3/Q4 consumption in rupees",
+   "status": "quantity only",
+   "detail": "Daily consumption is published in quantity (net issues, 261 less 262). Neon has no price history per movement; value would use today's unit cost and is not published.",
+   "file": "consumption_daily.json"
+  },
+  {
+   "id": "G8",
+   "question": "Q6 plan vs actual by quantity; plan for months outside 2024-01..2025-12",
+   "status": "value only, 24 months",
+   "detail": "business_plan_vs_actual is in rupees and covers 2024-01 to 2025-12 (spend_plan_vs_actual rows are split by shutdown_driven Y/N). There is no planned quantity and no plan for 2026. Variance in the source is plan minus actual PO value.",
+   "file": "spend_plan_vs_actual.json"
+  },
+  {
+   "id": "G9",
+   "question": "Forecast, backtest accuracy and 3/6/12-month expected consumption (Q4, Q5)",
+   "status": "not part of this ticket",
+   "detail": "This ticket publishes the history. The Context Flow experiment (fast preset, one series per plant+material, material type as an attribute, no material group) and its forecast/backtest files are published by a separate step; nothing in this PR is a forecast.",
+   "file": null
+  },
+  {
+   "id": "G10",
+   "question": "Data scenario label",
+   "status": "disclaimer",
+   "detail": "inventory_kpi_monthly.scenario_label is SIMULATED_BASELINE for every row: the KPI series is simulated demo data, and the dashboard must say so.",
+   "file": "kpi_monthly.json"
+  }
+ ]
+}
