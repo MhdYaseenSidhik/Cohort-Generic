@@ -1,0 +1,125 @@
+{
+ "generatedAt": "2026-12-08T09:17:07Z",
+ "experiment_id": "6b17c910f31ac42cc5affdf3",
+ "experiment_name": "inv-consumption-fast-20261208-1443",
+ "engine": "onprem (AutoGluon time series)",
+ "preset": "fast",
+ "status": "succeeded",
+ "best_model": "WeightedEnsemble",
+ "primary_metric": {
+  "name": "RMSE",
+  "value": 13.647904,
+  "on": "validation: last 365 days, log1p-transformed target as reported by Context Flow"
+ },
+ "leaderboard": [
+  {
+   "model": "WeightedEnsemble",
+   "rmse": 13.647904
+  },
+  {
+   "model": "Naive",
+   "rmse": 13.647904
+  },
+  {
+   "model": "ETS",
+   "rmse": 24.263615
+  },
+  {
+   "model": "SeasonalNaive",
+   "rmse": 27.704853
+  },
+  {
+   "model": "DirectTabular",
+   "rmse": 33.309499
+  },
+  {
+   "model": "RecursiveTabular",
+   "rmse": 93510.710637
+  }
+ ],
+ "model_note": "The winning WeightedEnsemble scores the same RMSE as the Naive baseline: with the fast preset the ensemble is effectively the Naive model. Context Flow reports zero feature importance for material_type, shutdown_day and planned_maintenance_qty, yet the forecast does drop on planned shutdown days (see forecast_daily and accuracy_shutdown).",
+ "target": "net_consumption (movement 261 issues less 262 reversals, base UoM per day)",
+ "series": 100,
+ "series_key": "material_id|plant_id",
+ "plants": [
+  "HZL_DEMO_01",
+  "HZL_DEMO_02"
+ ],
+ "material_types": [
+  "ZSPR",
+  "ZSPN"
+ ],
+ "material_attribute": "material_type (covariate, constant per series). material group is not used.",
+ "training_window": {
+  "start": "2022-01-01",
+  "end": "2025-12-31",
+  "days": 1461,
+  "rows": 146100,
+  "validation_split": "chronological_last_horizon: the last 365 days (2025-01-01..2025-12-31) are held out for validation/backtest"
+ },
+ "prediction_length_days": 365,
+ "forecast_window": {
+  "start": "2026-01-01",
+  "end": "2026-12-31"
+ },
+ "covariates": [
+  "material_type",
+  "shutdown_day",
+  "planned_maintenance_qty"
+ ],
+ "known_covariates": [
+  "shutdown_day",
+  "planned_maintenance_qty"
+ ],
+ "known_covariates_note": "Values for 2026-01-01..2026-12-31 were supplied from Neon (planned shutdown calendar and maintenance-order requirements) via the future-values asset, so planned events sit on their dates. Maintenance requirements are those already present in Neon for 2026 (all twelve months have some).",
+ "target_transform": "log1p",
+ "quantiles": [
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9
+ ],
+ "daily_range": "low = 0.1 quantile, high = 0.9 quantile (80% band)",
+ "backtest_overall": {
+  "mape": 0.051493,
+  "wape": 0.052243,
+  "rmse": 23.011296,
+  "mae": 18.804371,
+  "bias": -18.332257,
+  "interval_coverage": 0.993041,
+  "source": "Context Flow diagnostics for the 365-day hold-out"
+ },
+ "assets": {
+  "training_set": {
+   "asset_id": "6b17c8ddea482f3b9ef01e66",
+   "name": "fcst-fast-train-20261208-1437",
+   "rows": 146100
+  },
+  "future_values": {
+   "asset_id": "6b17c90dea482f3b9ef01e67",
+   "name": "fcst-fast-future-20261208-1442",
+   "rows": 36500
+  },
+  "forecast": {
+   "asset_id": "6b17c9cbf31ac42cc5affdfb",
+   "name": "inv-consumption-fast-20261208-1443-v1-forecast.csv",
+   "rows": 36500
+  },
+  "backtest": {
+   "source": "/api/v1/automl/experiments/6b17c910f31ac42cc5affdf3/forecast-evaluation",
+   "rows": 36500
+  }
+ },
+ "caveats": [
+  "Data is simulated (Neon KPI scenario label SIMULATED_BASELINE).",
+  "The forecast window 2026-01-01..2026-12-31 starts right after the last history day (2025-12-31); it is a forecast from the data cut-off, not from today's date.",
+  "Backtest figures describe 2025 as held out; the model is under-forecasting (negative bias) in both plants, more so in Plant 1.",
+  "Totals ranges are backtest-calibrated, not model quantile sums (quantiles are never summed).",
+  "Shutdown backtest days are 2025 events only; the four 2026 shutdowns have no actuals yet."
+ ]
+}

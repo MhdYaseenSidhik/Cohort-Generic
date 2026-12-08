@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T09:03:29Z",
+ "generatedAt": "2026-12-08T09:17:07Z",
  "dataThrough": "2025-12-31",
  "plants": [
   "HZL_DEMO_01",
@@ -145,6 +145,113 @@
    "bytes": 3242,
    "source": "built by scripts/build_data.py from the files above and the reconciliation queries",
    "extracted_at": null
+  },
+  {
+   "file": "forecast_daily_HZL_DEMO_01.json",
+   "rows": 18250,
+   "purpose": "Daily point forecast with 80% range, Plant 1, next 365 days",
+   "grain": "series (material) x day, plant HZL_DEMO_01",
+   "bytes": 331684,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "forecast_daily_HZL_DEMO_02.json",
+   "rows": 18250,
+   "purpose": "Daily point forecast with 80% range, Plant 2, next 365 days",
+   "grain": "series (material) x day, plant HZL_DEMO_02",
+   "bytes": 332751,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "forecast_totals.json",
+   "rows": 321,
+   "purpose": "3/6/12-month forecast totals with range by plant, material type, material and overall",
+   "grain": "level x horizon",
+   "bytes": 85640,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_daily_HZL_DEMO_01.json",
+   "rows": 18250,
+   "purpose": "BACKTEST day by day (actual vs predicted, 2025), Plant 1",
+   "grain": "series x day",
+   "bytes": 439169,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_daily_HZL_DEMO_02.json",
+   "rows": 18250,
+   "purpose": "BACKTEST day by day (actual vs predicted, 2025), Plant 2",
+   "grain": "series x day",
+   "bytes": 440569,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_totals.json",
+   "rows": 321,
+   "purpose": "BACKTEST of 3/6/12-month totals (first months of 2025)",
+   "grain": "level x horizon",
+   "bytes": 77816,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_shutdown.json",
+   "rows": 12,
+   "purpose": "BACKTEST shutdown days vs normal days by plant and material type",
+   "grain": "plant x type x day type",
+   "bytes": 2973,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "accuracy_by_material.json",
+   "rows": 100,
+   "purpose": "BACKTEST per material: well and poorly forecast",
+   "grain": "plant x material",
+   "bytes": 24531,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
+  },
+  {
+   "file": "forecast_meta.json",
+   "rows": 1,
+   "purpose": "Experiment id, model, training window, covariates",
+   "grain": "single document",
+   "bytes": 3843,
+   "source": "Context Flow experiment 6b17c910f31ac42cc5affdf3 (fast preset) on Neon training set",
+   "extracted_at": "2026-12-08T09:17:07Z",
+   "experiment_id": "6b17c910f31ac42cc5affdf3",
+   "query_file": "queries/forecast_train.sql"
   }
- ]
+ ],
+ "forecast": {
+  "experiment_id": "6b17c910f31ac42cc5affdf3",
+  "model": "WeightedEnsemble",
+  "preset": "fast",
+  "forecast_start": "2026-01-01",
+  "forecast_end": "2026-12-31",
+  "history_end": "2025-12-31"
+ }
 }

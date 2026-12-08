@@ -20,6 +20,12 @@ def count(name, o):
         return len(o["gaps"])
     if name == "reconciliation.json":
         return len(o["checks"])
+    if name.startswith(("forecast_daily_", "accuracy_daily_")):
+        return len(o["series"]) * o["days"]
+    if name in ("forecast_totals.json", "accuracy_totals.json", "accuracy_shutdown.json", "accuracy_by_material.json"):
+        return len(o["rows"])
+    if name == "forecast_meta.json":
+        return 1
     raise KeyError(name)
 
 
