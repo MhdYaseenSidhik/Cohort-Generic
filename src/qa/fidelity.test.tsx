@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { vi } from "vitest";
 import App from "../App";
 import { clearDatasetCache } from "../data/loader";
@@ -92,8 +92,12 @@ describe("figures on screen equal public/data values", () => {
   it("Reorder, single material: the row shows the published order quantity, cost and reason", async () => {
     const r = reorder.find((x) => x.plant_id === "HZL_DEMO_01")!;
     open(`?screen=reorder&plant=1&material=${r.material_id}`);
-    await screen.findAllByText(r.material_id);
-    const row = screen.getAllByText(r.material_id).map((e) => e.closest("tr")).find(Boolean) as HTMLElement;
+    // The material code also appears in the filter bar, so wait for the table row itself.
+    const row = await waitFor(() => {
+      const found = screen.getAllByText(r.material_id).map((e) => e.closest("tr")).find(Boolean);
+      expect(found).toBeTruthy();
+      return found as HTMLElement;
+    });
     expect(within(row).getByText(fmtInrFull(r.estimated_cost_inr))).toBeInTheDocument();
     expect(within(row).getByText(r.reason)).toBeInTheDocument();
     expect(within(row).getAllByText(fmtQty(r.suggested_qty)).length).toBeGreaterThan(0);

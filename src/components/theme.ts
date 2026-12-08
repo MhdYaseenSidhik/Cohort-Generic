@@ -12,6 +12,10 @@ export function readMode(): ThemeMode {
   }
 }
 
+export function osPrefersDark(): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
 export function applyMode(m: ThemeMode): void {
   const el = document.documentElement;
   if (m === "system") el.removeAttribute("data-theme");
