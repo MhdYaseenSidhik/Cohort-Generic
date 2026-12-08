@@ -73,11 +73,6 @@ No pure black or pure white text-on-background pairs. Dark mode is designed, not
 
 Urgency (red/amber/green) and movement class (orange/violet/slate) never share a scale, so a screen with both cannot be misread as one ranking.
 
-### 4.8 Contrast (computed, WCAG relative luminance)
-Light: text/surface 15.7, muted/surface 6.3, muted/bg 5.8, muted/surface-2 5.6, accent/surface 6.2, white/accent 6.2; badges fg/bg: success 5.9, warning 5.7, danger 5.7, info 4.8, slow 5.5, non-moving 5.7, obsolete 6.4.
-Dark (on `--surface`): text 14.3, muted 7.0, accent 6.0, accent-contrast/accent 6.5; badges on their tint: success 6.1, warning 6.0, danger 4.8, info 5.8, slow 6.2, non-moving 5.5, obsolete 6.3.
-All body-text pairs are ≥ 4.5:1. `--text-faint` (4.6 / 5.0) is for placeholder and disabled only.
-
 ### 4.6 Chart palette
 - **Plants:** `--plant-1` (blue) and `--plant-2` (teal) wherever the two plants are compared; the same colour is never reused for a material type on that chart.
 - **Categorical (material types, storage locations, materials):** `--chart-1` … `--chart-8`, eight hues spaced for light and dark, with separate lifted values in dark. ZSPR and ZSPN take `--chart-1` and `--chart-3`, in that fixed order on every chart. More than 8 groups: top 7 plus "Other".
@@ -95,6 +90,11 @@ All body-text pairs are ≥ 4.5:1. `--text-faint` (4.6 / 5.0) is for placeholder
 | `--today-line` | vertical "As of <date>" divider between history and forecast |
 
 Forecast and backtest differ in hue (blue vs violet) **and** line style (solid vs dashed) **and** caption.
+
+### 4.8 Contrast (computed, WCAG relative luminance)
+Light: text/surface 15.7, muted/surface 6.3, muted/bg 5.8, muted/surface-2 5.6, accent/surface 6.2, white/accent 6.2; badges fg/bg: success 5.9, warning 5.7, danger 5.7, info 4.8, slow 5.5, non-moving 5.7, obsolete 6.4.
+Dark (on `--surface`): text 14.3, muted 7.0, accent 6.0, accent-contrast/accent 6.5; badges on their tint: success 6.1, warning 6.0, danger 4.8, info 5.8, slow 6.2, non-moving 5.5, obsolete 6.3.
+All body-text pairs are ≥ 4.5:1. `--text-faint` (4.6 / 5.0) is for placeholder and disabled only.
 
 ## 5. Radii, elevation, motion
 - **Radii (two):** `--radius-sm` 6px (controls, badges, table, tooltips), `--radius-md` 10px (cards, panels, popovers); `--radius-pill` for chips and plant-switch segments.
